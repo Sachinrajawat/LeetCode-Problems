@@ -1,38 +1,35 @@
 class Solution {
-    public void combinations(HashMap<Integer,ArrayList<Character>> map,List<String> ans,String digits,int idx,StringBuilder s){
-        if(s.length()==digits.length()){
-            String str=s.toString();
-            ans.add(str);
-            return;
-        }
-        for(int i=idx;i<digits.length();i++){
+    public void solve(Map<Integer, String> map,List<String> ans, String digits){
+        for(int i=0;i<digits.length();i++){
             int num=digits.charAt(i)-'0';
-            ArrayList<Character> arr=map.get(num);
-            for(int j=0;j<arr.size();j++){
-                s.append(arr.get(j));
-                combinations(map,ans,digits,i+1,s);
-                s.deleteCharAt(s.length()-1);
+            String str=map.get(num);
+            List<String> temp=new ArrayList<>();
+            for(int j=0;j<str.length();j++){
+                char ch=str.charAt(j);
+                if(ans.size()>0){
+                    for(int k=0;k<ans.size();k++){
+                        temp.add(ans.get(k)+ch);
+                    }
+                }else{
+                    temp.add(ch+"");
+                }
             }
+            ans.clear();
+            ans.addAll(temp);
         }
     }
     public List<String> letterCombinations(String digits) {
+        Map<Integer, String> map=new HashMap<>();
+        map.put(2,"abc");
+        map.put(3,"def");
+        map.put(4,"ghi");
+        map.put(5,"jkl");
+        map.put(6,"mno");
+        map.put(7,"pqrs");
+        map.put(8,"tuv");
+        map.put(9,"wxyz");
         List<String> ans=new ArrayList<>();
-        if(digits.length()==0) return ans;
-        HashMap<Integer,ArrayList<Character>> map=new HashMap<>();
-        int ch=97;
-        for(int i=2;i<=9;i++){
-            ArrayList<Character> arr=new ArrayList<>();
-            arr.add((char)ch++);
-            arr.add((char)ch++);
-            arr.add((char)ch++);
-            if(i==7 || i==9) arr.add((char)ch++);
-            map.put(i,arr);
-        }
-        
-        
-        StringBuilder sb=new StringBuilder();
-        combinations(map,ans,digits,0,sb);
-        System.out.println(map);
+        solve(map, ans, digits);
         return ans;
     }
 }
