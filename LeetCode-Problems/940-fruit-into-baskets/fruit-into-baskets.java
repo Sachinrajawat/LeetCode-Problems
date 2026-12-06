@@ -16,19 +16,18 @@ class Solution {
                 count[1]++;
                 i++;
             }else{
-                max=Math.max(max,count[0]+count[1]);
                 while(count[0]>0 && count[1]>0){
                     if(type[0]==fruits[j]){
                         count[0]--;
-                        if(count[0]==0) type[0]=-1;
                     }else{
                         count[1]--;
-                        if(count[1]==0) type[1]=-1;
                     }
                     j++;
                 }
+                if (count[0] == 0) type[0] = -1;
+                if (count[1] == 0) type[1] = -1;
             }
-            max=Math.max(max, count[0]+count[1]);
+            max=Math.max(max,count[0]+count[1]);
         }
         return max;
     }
