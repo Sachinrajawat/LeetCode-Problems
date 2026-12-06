@@ -7,15 +7,14 @@ class Solution {
         int maxFreq=0;
         while(r<n){
             char ch=s.charAt(r);
-            map.put(ch, map.getOrDefault(ch, 0)+1);
+            map.put(ch,map.getOrDefault(ch,0)+1);
             maxFreq=Math.max(maxFreq, map.get(ch));
-            if (r - l + 1 - maxFreq > k) {
-                char chr = s.charAt(l);
-                map.put(chr, map.get(chr) - 1);
+            while(r-l+1-maxFreq>k) {
+                char chr=s.charAt(l);
+                map.put(chr,map.get(chr)-1);
                 l++;
             }
-
-            maxLen = Math.max(maxLen, r - l + 1);
+            maxLen=Math.max(maxLen,r-l+1);
             r++;
         }
         return maxLen;
