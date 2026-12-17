@@ -5,11 +5,11 @@ class Solution {
         // -4 -1 -1 0 1 2
         List<List<Integer>> list=new ArrayList<>();
         int n=nums.length;
-        for(int i=0;i<n;i++){
+        for(int i=0;i<n-2;i++){
+            if(nums[i]>0) break;
             if (i > 0 && nums[i] == nums[i - 1]) continue;
             int target=-nums[i];
             int j=i+1, k=n-1;
-            int sum=0;
             while(j<k){
                 if(nums[j]+nums[k]>target){
                     k--;
