@@ -17,8 +17,10 @@ class Solution {
                 }else{
                     List<Integer> l=Arrays.asList(nums[i], nums[j], nums[k]);
                     list.add(l);
-                    k--;
+                    while(k>j && nums[k]==nums[k-1]) k--;
+                    while(j<k && nums[j]==nums[j+1]) j++;
                     j++;
+                    k--;
                 }
             }
         }
