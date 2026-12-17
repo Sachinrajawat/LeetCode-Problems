@@ -3,9 +3,10 @@ class Solution {
         Arrays.sort(nums);
         // 4
         // -4 -1 -1 0 1 2
-        Set<List<Integer>> list=new HashSet<>();
+        List<List<Integer>> list=new ArrayList<>();
         int n=nums.length;
         for(int i=0;i<n;i++){
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
             int target=-nums[i];
             int j=i+1, k=n-1;
             int sum=0;
@@ -24,6 +25,6 @@ class Solution {
                 }
             }
         }
-        return new ArrayList<>(list);
+        return list;
     }
 }
