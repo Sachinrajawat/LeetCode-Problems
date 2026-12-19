@@ -1,19 +1,20 @@
 class Solution {
     public int longestConsecutive(int[] nums) {
-        if(nums.length==0) return 0;
-        int count=1, max=1, last=Integer.MIN_VALUE;
-        Set<Integer> set=new TreeSet<>(); 
+        int maxLen=0;
+        Set<Integer> set=new HashSet<>();
         for(int i=0;i<nums.length;i++){
             set.add(nums[i]);
         }
-        for(int val:set){
-            if(last==val-1) count++;
-            else{
-                max=Math.max(count, max);
-                count=1;
+        for(var value:set){
+            if(!set.contains(value-1)){
+                int len=1;
+                value++;
+                while(set.contains(value++)){
+                    len++;
+                }
+                maxLen=Math.max(maxLen, len);
             }
-            last=val;
         }
-        return Math.max(max, count);
+        return maxLen;
     }
 }
