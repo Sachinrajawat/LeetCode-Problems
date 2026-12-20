@@ -1,16 +1,28 @@
 class Solution {
-    public int binarySearch(int[] nums, int st, int end){
-        if(st>end) return -1;
-        int mid=st+(end-st)/2;
-        boolean diffLeft = (mid == 0 || nums[mid] != nums[mid - 1]);
-        boolean diffRight = (mid == nums.length - 1 || nums[mid] != nums[mid + 1]);
-
-        if (diffLeft && diffRight) return nums[mid];
-        int ans1=binarySearch(nums,st, mid-1);
-        return ans1!=-1?ans1:binarySearch(nums, mid+1, end);
-    }
     public int singleNonDuplicate(int[] nums) {
-        if(nums.length==1) return nums[0];
-        return binarySearch(nums, 0, nums.length-1);
+        int n=nums.length;
+        if(n==1) return nums[0];
+        int st=1, end=n-2;
+        if(nums[0]!=nums[1]) return nums[0];
+        if(nums[n-1]!=nums[n-2]) return nums[n-1];
+        while(st<=end){
+            int mid=st+(end-st)/2;
+            if(nums[mid]!=nums[mid-1] && nums[mid]!=nums[mid+1]) return nums[mid];
+            if(nums[mid]==nums[mid-1]){
+                if(mid%2==0){
+                    end=mid-1;
+                }else{
+                    st=mid+1;
+                }
+            }else{
+                if(mid%2==0){
+                    st=mid+1;
+                }else{
+                    end=mid-1;
+                }
+            }
+
+        }
+        return 0;
     }
 }
